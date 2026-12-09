@@ -20,7 +20,7 @@ library(ggplot2)
 # =========================
 # CARGA DE DATOS
 # =========================
-df <- read_csv("dataset_50k_anonymized.csv",
+df <- read_csv("../data/raw/conversaciones/dataset_50k_anonymized.csv",
                locale = locale(encoding = "UTF-8"))
 
 # =========================
@@ -161,7 +161,7 @@ ggplot(top_quejas, aes(x = reorder(tipo_queja, n), y = n)) +
   ylim(0, max(top_quejas$n) * 1.2)
 
 
-write.csv(df_quejas, "quejas_clasificadas.csv", 
+write.csv(df_quejas, "../data/processed/quejas_clasificadas.csv", 
           row.names = FALSE, 
           fileEncoding = "UTF-8")
 getwd()
@@ -194,7 +194,7 @@ ggplot(top_problemas, aes(x = reorder(bigram, n), y = n)) +
 otros_quejas <- df_quejas %>%
   filter(tipo_queja == "otro")
 
-write.csv(otros_quejas, "otros_quejas.csv", row.names = FALSE)
+write.csv(otros_quejas, "../data/processed/otros_quejas.csv", row.names = FALSE)
 
 
 
@@ -311,7 +311,7 @@ sentimiento_tipo <- df_consultas %>%
 df_consultas %>%
   count(tipo_consulta, sentimiento_cat)
 
-write.csv(df_consultas, "consultas_clasificadas3.csv", 
+write.csv(df_consultas, "../data/processed/consultas_clasificadas.csv", 
           row.names = FALSE, 
           fileEncoding = "UTF-8")
 getwd()
@@ -477,7 +477,7 @@ df %>%
 # =========================
 # EXPORT FINAL
 # =========================
-write.csv(df, "dataset_con_sentimiento_emociones.csv",
+write.csv(df, "../data/processed/dataset_con_sentimiento_emociones.csv",
           row.names = FALSE,
           fileEncoding = "UTF-8")
 
@@ -507,7 +507,7 @@ library(syuzhet)
 # =========================
 # CARGA
 # =========================
-df <- read_csv("dataset_50k_anonymized.csv",
+df <- read_csv("../data/raw/conversaciones/dataset_50k_anonymized.csv",
                locale = locale(encoding = "UTF-8"))
 
 # =========================
