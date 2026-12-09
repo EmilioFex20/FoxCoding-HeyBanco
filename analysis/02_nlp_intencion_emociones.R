@@ -95,7 +95,7 @@ top_clusters <- df %>%
 head(top_clusters, 15)
 
 
-write.csv(df, "dataset_con_sentimiento_emociones.csv",
+write.csv(df, "../data/processed/dataset_con_sentimiento_emociones.csv",
           row.names = FALSE,
           fileEncoding = "UTF-8")
 
@@ -109,10 +109,6 @@ df %>%
     friccion = mean(es_negativa)
   ) %>%
   arrange(desc(friccion))
-
-write.csv(df, "dataset_con_sentimiento_emociones2.csv",
-          row.names = FALSE,
-          fileEncoding = "UTF-8")
 
 library(ggplot2)
 
