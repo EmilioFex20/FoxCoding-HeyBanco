@@ -1,0 +1,14 @@
+# R / RStudio
+.RData
+.Rhistory
+.Rproj.user/
+.Ruserdata
+
+# Node / Next.js (la app tiene además su propio web/.gitignore)
+node_modules/
+.next/
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+~$*
